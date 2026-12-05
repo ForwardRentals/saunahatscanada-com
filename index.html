@@ -64,6 +64,23 @@
   </nav>
 </header>
 
+<section class="xmas-hero home-xmas" id="sold-out">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">🎄 Christmas 2026 update</span>
+      <h1>We're fully sold out for Christmas</h1>
+      <p>Every hat is gone. <strong>Thank you for an amazing year!</strong> We loved seeing your sauna hats at saunas, spas and studios across Canada.</p>
+      <p>Put your email below to hear about the next sauna hat drop.</p>
+      <form class="nl-form" id="drop-form">
+        <input type="email" id="drop-email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+        <button type="submit" class="btn">Notify me</button>
+      </form>
+      <p class="xmas-fine" id="drop-note">Your email app will open with a short note to us. Just hit send. Or email <a href="mailto:saunahatscanada@gmail.com?subject=Notify%20me%20about%20the%20next%20sauna%20hat%20drop">saunahatscanada@gmail.com</a>.</p>
+    </div>
+    <div class="hero-img"><img src="img/sauna-hats-at-the-sauna.jpg" alt="Sauna hats hanging at the sauna"></div>
+  </div>
+</section>
+
 <div class="hero">
   <div class="wrap hero-grid">
     <div>
@@ -200,6 +217,14 @@
 <script>
 document.querySelector('.hamburger').addEventListener('click', function () {
   document.querySelector('.nav-links').classList.toggle('open');
+});
+document.getElementById('drop-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var email = document.getElementById('drop-email').value.trim();
+  var subject = 'Notify me about the next sauna hat drop';
+  var body = 'Please add me to the list for the next sauna hat drop.\n\nEmail: ' + email;
+  window.location.href = 'mailto:saunahatscanada@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  document.getElementById('drop-note').textContent = 'Thanks! Send the email that just opened and you\'re on the list.';
 });
 document.querySelectorAll('.nav-links a').forEach(function (a) {
   a.addEventListener('click', function () { document.querySelector('.nav-links').classList.remove('open'); });
